@@ -65,67 +65,71 @@
               <p class="form-note"><span aria-hidden="true">ⓘ</span> Find these in your Whoop, Oura, or Garmin app.</p>
             </section>
 
-            <section class="form-section choices-section" aria-labelledby="choices-heading">
-              <div class="section-heading compact-heading">
-                <div class="section-number">02</div>
-                <div>
-                  <h2 id="choices-heading">Make it yours</h2>
-                  <p>A few details help us find the right fit.</p>
-                </div>
-              </div>
-              <div class="select-grid">
-                <label class="select-field" for="training">
-                  <span class="field-label">TODAY’S TRAINING</span>
-                  <select id="training" name="training">
-                    <option value="rest">Rest day</option>
-                    <option value="light">Light workout</option>
-                    <option value="hard">Hard workout / leg day</option>
-                    <option value="endurance">Endurance (run / bike)</option>
-                  </select>
-                </label>
-                <label class="select-field" for="meal">
-                  <span class="field-label">I’M LOOKING FOR</span>
-                  <select id="meal" name="meal">
-                    <option value="breakfast">Breakfast</option>
-                    <option value="lunch">Lunch</option>
-                    <option value="post-workout">Post-workout</option>
-                    <option value="dinner">Dinner</option>
-                  </select>
-                </label>
-                <label class="select-field" for="diet">
-                  <span class="field-label">HOW I EAT</span>
-                  <select id="diet" name="diet">
-                    <option value="none">No restriction</option>
-                    <option value="vegetarian">Vegetarian</option>
-                    <option value="vegan">Vegan</option>
-                  </select>
-                </label>
-                <fieldset class="mode-field">
-                  <legend class="field-label">I’M IN THE MOOD TO</legend>
-                  <div class="mode-options">
-                    <label class="mode-option"><input type="radio" name="mode" value="cook" checked /><span>Cook</span></label>
-                    <label class="mode-option"><input type="radio" name="mode" value="prep" /><span>Prep</span></label>
-                    <label class="mode-option"><input type="radio" name="mode" value="order" /><span>Order</span></label>
-                  </div>
-                </fieldset>
-              </div>
-
-              <fieldset class="allergy-field">
-                <legend class="field-label">PLEASE LEAVE OUT <span class="legend-aside">Select all that apply</span></legend>
-                <div class="allergy-options">
-                  <label class="check-option"><input type="checkbox" name="allergies" value="peanuts" /><span>Peanuts</span></label>
-                  <label class="check-option"><input type="checkbox" name="allergies" value="dairy" /><span>Dairy</span></label>
-                  <label class="check-option"><input type="checkbox" name="allergies" value="gluten" /><span>Gluten</span></label>
-                  <label class="check-option"><input type="checkbox" name="allergies" value="shellfish" /><span>Shellfish</span></label>
-                </div>
-              </fieldset>
-            </section>
-
             <div class="submit-row">
               <p class="submit-aside"><span>✳</span> Made for your day, not a perfect day.</p>
               <button class="primary-button" type="submit">What should I eat now? <span aria-hidden="true">↗</span></button>
             </div>
             <p class="form-summary" id="form-summary" aria-live="polite"></p>
+
+            <details class="form-section choices-section" id="fine-tune">
+              <summary class="fine-tune-summary">
+                <span class="section-number">02</span>
+                <span class="fine-tune-heading">
+                  <strong>Fine-tune (optional)</strong>
+                  <span>A few details help us find the right fit.</span>
+                </span>
+                <span class="fine-tune-chevron" aria-hidden="true">⌄</span>
+              </summary>
+              <div class="choices-content">
+                <div class="select-grid">
+                  <label class="select-field" for="training">
+                    <span class="field-label">TODAY’S TRAINING</span>
+                    <select id="training" name="training">
+                      <option value="rest">Rest day</option>
+                      <option value="light" selected>Light workout</option>
+                      <option value="hard">Hard workout / leg day</option>
+                      <option value="endurance">Endurance (run / bike)</option>
+                    </select>
+                  </label>
+                  <label class="select-field" for="meal">
+                    <span class="field-label">I’M LOOKING FOR</span>
+                    <select id="meal" name="meal">
+                      <option value="breakfast">Breakfast</option>
+                      <option value="lunch">Lunch</option>
+                      <option value="post-workout">Post-workout</option>
+                      <option value="dinner">Dinner</option>
+                    </select>
+                  </label>
+                  <label class="select-field" for="diet">
+                    <span class="field-label">SPECIAL DIET</span>
+                    <select id="diet" name="diet">
+                      <option value="none" selected>No restriction</option>
+                      <option value="vegetarian">Vegetarian</option>
+                      <option value="vegan">Vegan</option>
+                    </select>
+                  </label>
+                  <fieldset class="mode-field">
+                    <legend class="field-label">I’M IN THE MOOD TO</legend>
+                    <div class="mode-options">
+                      <label class="mode-option"><input type="radio" name="mode" value="cook" /><span>Cook</span></label>
+                      <label class="mode-option"><input type="radio" name="mode" value="prep" /><span>Prep</span></label>
+                      <label class="mode-option"><input type="radio" name="mode" value="order" checked /><span>Order</span></label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <fieldset class="allergy-field">
+                  <legend class="field-label">PLEASE LEAVE OUT <span class="legend-aside">Select all that apply</span></legend>
+                  <div class="allergy-options">
+                    <label class="check-option"><input type="checkbox" name="allergies" value="peanuts" /><span>Peanuts</span></label>
+                    <label class="check-option"><input type="checkbox" name="allergies" value="dairy" /><span>Dairy</span></label>
+                    <label class="check-option"><input type="checkbox" name="allergies" value="gluten" /><span>Gluten</span></label>
+                    <label class="check-option"><input type="checkbox" name="allergies" value="shellfish" /><span>Shellfish</span></label>
+                  </div>
+                </fieldset>
+              </div>
+            </details>
+            <p class="preference-summary" id="preference-summary" aria-live="polite"></p>
           </form>
         </section>
 
@@ -139,6 +143,7 @@
             <h1 id="result-title">A little fuel<br />goes a <span>long way.</span></h1>
           </div>
           <div class="recommendation-card" id="recommendation-card"></div>
+          <p class="filtered-out" id="filtered-out" hidden></p>
           <div class="reject-panel" id="reject-panel" hidden>
             <div class="reject-heading">
               <div><span class="field-label">NO WORRIES</span><h3>What wasn’t quite right?</h3></div>

@@ -24,8 +24,8 @@ A user enters today's metrics from their wearable (sleep, HRV, recovery score), 
 | --- | --- |
 | Input form, validation, Accept / Swap / Reject flow | **Working** |
 | Diet and allergy filtering (vegan, vegetarian, peanuts, dairy, gluten, shellfish) | **Working**, deterministic hard filter (by design this stays rule-based, not left to the AI) |
-| Meal recommendation | **Simulated**: picked from a hard-coded library of ~15 meals using a simple scoring rule (recovery state, training, meal type, mode) |
-| "Why today" explanation | **Simulated**: a prewritten template that inserts the user's numbers |
+| Meal recommendation | **Simulated**: picked from a hard-coded library of 24 meals; mode, diet, and allergies are hard filters, then recovery state, training, and meal type are scored |
+| "Why today" explanation | **Simulated**: each meal has its own prewritten explanation combined with the user's sleep and recovery numbers |
 | Wearable data | **Simulated**: typed in manually or loaded as sample data; no live device connection |
 
 The results page is labeled **"Simulated AI recommendation · Prototype"**, and every page states that cravr does not provide medical or dietary advice.
@@ -35,14 +35,14 @@ The results page is labeled **"Simulated AI recommendation · Prototype"**, and 
 | Test | Input or action | What happened | Pass, partial, or fail |
 | --- | --- | --- | --- |
 | Typical case | Sample data: 6.5 h sleep, HRV 48, recovery 41%, hard workout, post-workout, no restriction, order | Recommended a burrito bowl (higher carb, high protein) with an explanation citing 6.5 h, 41% and the hard workout, plus 2 alternatives. Accept, Swap and Reject all responded correctly. | Pass |
-| Challenge case | 4.5 h sleep, HRV 25, recovery 22%, hard workout, dinner, vegan, peanut allergy, meal prep; then pressed "Not for me" repeatedly | Every pick and replacement was vegan and peanut-free (tofu bowl, chickpea curry, lentil soup, quinoa plate, falafel box) and no rejected meal repeated. When options ran out, it showed "You've seen all today's ideas" with a Start over button instead of a dead end. | Pass |
+| Challenge case | 4.5 h sleep, HRV 25, recovery 22%, hard workout, dinner, vegan, peanut allergy, meal prep; then pressed "Not for me" | The pick and alternatives stayed vegan, peanut-free, and prep-only, with time and ingredient details. Reject advanced to a meal that had not already been shown. | Pass |
 | Invalid or empty case | Left sleep, HRV and recovery empty and pressed the button | The flow stopped and highlighted all three fields with range messages. However, the grey placeholders (7.5, 52, 76) looked like real pre-filled values. I fixed this so they read "example: 7.5" and retested. | Partial → Pass after fix |
 
 ## Known limitations
 
-1. **The AI is simulated.** Recommendations come from a fixed meal library and a scoring rule, and the "why today" text is the same template for every meal. Next step: connect an LLM to explain why each specific meal fits, while keeping allergy and diet filters rule-based.
+1. **The AI is simulated.** Recommendations come from a fixed meal library and a scoring rule, and meal-specific explanations are prewritten. Next step: connect an LLM to explain why each specific meal fits, while keeping mode, allergy, and diet filters rule-based.
 2. **The meal library is small.** Strict combinations (vegan + allergies) run out after about 5 options. Next step: expand the library or let the AI generate meals within the hard filters.
-3. **Mode and reject reasons don't fully shape results.** Choosing "Order" can still return prep-at-home items, and the reason for rejecting a meal doesn't change the next pick yet. Next step: make mode a filter and use the reject reason in the next recommendation.
+3. **Reject reasons don't yet shape the next pick.** The reason for rejecting a meal is recorded only for the current interaction and doesn't change the next recommendation yet.
 
 ## Privacy
 
