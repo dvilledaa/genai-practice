@@ -1,0 +1,1 @@
+- [Refreshing static assets](static-asset-refresh.md) — version CSS/JS URLs, rebuild `dist/`, and verify the served bundle when the preview appears stale.
