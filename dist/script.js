@@ -313,7 +313,7 @@ function generateRecommendations() {
 
 function renderResults(user) {
   recommendationCard.innerHTML = recommendationMarkup(recommendation, user, 1);
-  alternativesList.innerHTML = alternatives.map((meal, index) => alternativeMarkup(meal, index + 2)).join('');
+  alternativesList.innerHTML = alternatives.map((meal, index) => alternativeMarkup(meal, index + 2, user)).join('');
   const excluded = [...user.allergies].map((allergen) => `meals with ${allergen}`);
   if (user.diet === 'vegan') excluded.push('non-vegan meals');
   if (user.diet === 'vegetarian') excluded.push('non-vegetarian meals');
@@ -342,7 +342,7 @@ function recommendationMarkup(meal, user, index) {
     <h2 class="meal-title">${escapeHTML(meal.name)}</h2>
     ${mealTimeMarkup(meal)}
     <p class="meal-description">${escapeHTML(meal.description)}</p>
-    ${ingredientsMarkup(meal, true)}
+    ${ingredientsMarkup(meal, true, user)}
     <span class="macro-pill">${escapeHTML(meal.macro)}</span>
     <div class="why-card">
       <div class="why-icon" aria-hidden="true">✳</div>
@@ -357,13 +357,13 @@ function recommendationMarkup(meal, user, index) {
     </div>`;
 }
 
-function alternativeMarkup(meal, index) {
+function alternativeMarkup(meal, index, user) {
   return `<article class="alternative-card">
     <span class="alternative-number">0${index} &nbsp; / &nbsp; ALSO A GOOD FIT</span>
     <h3>${escapeHTML(meal.name)}</h3>
     ${mealTimeMarkup(meal)}
     <p>${escapeHTML(meal.description)}</p>
-    ${ingredientsMarkup(meal)}
+    ${ingredientsMarkup(meal, false, user)}
     <span class="macro-pill">${escapeHTML(meal.macro)}</span>
   </article>`;
 }
@@ -373,32 +373,36 @@ function mealTimeMarkup(meal) {
   return `<p class="meal-time-mode"><span aria-hidden="true">⏱</span> ${estimate}${meal.time} min · ${escapeHTML(modeLabel(meal.mode))}</p>`;
 }
 
-function ingredientsMarkup(meal, includeSafetyNote = false) {
+function ingredientsMarkup(meal, includeSafetyNote = false, user) {
+  const allergyWarning = meal.mode === 'order' && user?.allergies.size
+    ? '<p class="ingredient-allergy-warning">Ordering out? Confirm allergens with the restaurant — sauces and shared kitchens may contain ingredients not listed here.</p>'
+    : '';
   return `<div class="ingredients-block">
     <span class="field-label">INGREDIENTS</span>
     <p>${meal.ingredients.map(escapeHTML).join(', ')}</p>
+    ${allergyWarning}
     ${includeSafetyNote ? '<p class="ingredient-safety">Simulated suggestion. Always check ingredients and allergens before eating or ordering.</p>' : ''}
   </div>`;
 }
 
 function matchedInputsMarkup(meal, user) {
   const labels = [
-    [meal.recovery.includes(user.recoveryState), `${capitalize(user.recoveryState)} recovery`],
-    [meal.training.includes(user.training), trainingLabel(user.training)],
-    [meal.mealType.includes(user.mealType), mealLabel(user.mealType)],
-    [meal.mode === user.mode, modeLabel(user.mode)]
+    [meal.recovery.includes(user.recoveryState), `${capitalize(user.recoveryState)} recovery`, true],
+    [meal.training.includes(user.training), trainingLabel(user.training), true],
+    [meal.mealType.includes(user.mealType), mealLabel(user.mealType), true],
+    [meal.mode === user.mode, modeLabel(user.mode), true]
   ];
-  if (user.diet !== 'none') labels.push([true, capitalize(user.diet)]);
+  if (user.diet !== 'none') labels.push([true, `${capitalize(user.diet)} (as listed)`, false]);
   const allergyLabels = {
-    peanuts: 'Peanut-free',
-    dairy: 'Dairy-free',
-    gluten: 'Gluten-free',
-    shellfish: 'Shellfish-free'
+    peanuts: 'No peanuts listed',
+    dairy: 'No dairy listed',
+    gluten: 'No gluten listed',
+    shellfish: 'No shellfish listed'
   };
-  for (const allergen of user.allergies) labels.push([true, allergyLabels[allergen]]);
+  for (const allergen of user.allergies) labels.push([true, allergyLabels[allergen], false]);
   return labels
     .filter(([matches]) => matches)
-    .map(([, label]) => `<span class="match-chip">${escapeHTML(label)} ✓</span>`)
+    .map(([, label, showCheck = true]) => `<span class="match-chip">${escapeHTML(label)}${showCheck ? ' ✓' : ''}</span>`)
     .join('');
 }
 
@@ -417,7 +421,7 @@ document.querySelector('#swap-button').addEventListener('click', () => {
   alternatives = [previous, ...alternatives.slice(1)].slice(0, 2);
   const user = getCurrentUser();
   recommendationCard.innerHTML = recommendationMarkup(recommendation, user, 1);
-  alternativesList.innerHTML = alternatives.map((meal, index) => alternativeMarkup(meal, index + 2)).join('');
+  alternativesList.innerHTML = alternatives.map((meal, index) => alternativeMarkup(meal, index + 2, user)).join('');
   document.querySelector('#reject-button').disabled = rankedMeals.filter((meal) => !rejectedIds.has(meal.id)).length < 2;
 });
 
@@ -451,8 +455,9 @@ function rejectCurrentRecommendation(reason) {
     allDone.hidden = false;
     return;
   }
-  recommendationCard.innerHTML = `<div class="swap-message">Got it — here’s something different.</div>${recommendationMarkup(recommendation, getCurrentUser(), rankedMeals.indexOf(recommendation) + 1)}`;
-  alternativesList.innerHTML = alternatives.map((meal, index) => alternativeMarkup(meal, index + 2)).join('');
+  const user = getCurrentUser();
+  recommendationCard.innerHTML = `<div class="swap-message">Got it — here’s something different.</div>${recommendationMarkup(recommendation, user, rankedMeals.indexOf(recommendation) + 1)}`;
+  alternativesList.innerHTML = alternatives.map((meal, index) => alternativeMarkup(meal, index + 2, user)).join('');
   shownIds.add(recommendation.id);
   alternatives.forEach((meal) => shownIds.add(meal.id));
   alternativesWrap.hidden = alternatives.length === 0;

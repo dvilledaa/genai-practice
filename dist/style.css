@@ -136,6 +136,7 @@ h1, h2, h3, p { margin-top: 0; }
 .ingredients-block { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--line); }
 .ingredients-block > p { margin: 5px 0 0; color: #77796f; font-size: 11px; line-height: 1.5; }
 .ingredients-block .ingredient-safety { margin-top: 8px; color: #79583d; font-size: 10px; font-weight: 600; }
+.ingredients-block .ingredient-allergy-warning { margin-top: 8px; color: #79583d; font-size: 10px; line-height: 1.5; }
 .filtered-out { margin: 12px 0 0; color: #77796f; font-size: 10px; line-height: 1.5; }
 .macro-pill { display: inline-flex; margin-top: 15px; padding: 7px 10px; border: 1px solid #dce7d9; border-radius: 2px; background: #f4f8f1; color: var(--green); font: 10px var(--mono); }
 .why-card { display: flex; gap: 13px; margin-top: 18px; padding: 16px 17px; border-radius: 4px; background: var(--orange-pale); }
