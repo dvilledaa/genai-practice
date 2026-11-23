@@ -2,48 +2,35 @@
 
 cravr turns today's wearable metrics into one clear meal recommendation in seconds, so active people stop wasting time deciding what to eat.
 
-## What this first working slice does
+Intended user: physically active people with busy schedules who wear a recovery tracker (Whoop, Oura, Garmin) and value nutrition, but still waste time deciding what to eat despite using meal prep, nutrition apps or delivery apps.
 
-A user enters today's metrics from their wearable (sleep, HRV, recovery score), their training, meal type, diet, allergies and whether they will cook, prep or order. They press **"What should I eat now?"** and receive:
+## Try the prototype
 
-- One recommended meal with a "why today" explanation that cites their numbers
-- Two alternatives
-- Three actions: **I'll eat this** (accept), **Swap meal** (promote an alternative) or **Not for me** (reject and get a different pick that never repeats a rejected meal)
+- Live prototype: https://genai-practice.replit.app
+- No login needed. Enter Sleep, HRV and Recovery (or click Load sample data), then press What should I eat now?
+- Optional: open Fine-tune (optional) to set training, meal, special diet, allergies and cook/prep/order.
+- It's a static page with no backend, no database and no API keys. To run it from this repo, open it in Replit and press Run.
 
-## How to open it
+## What the user can do
 
-- **Live prototype:** https://genai-practice.replit.app
-- Or open this repo in Replit and press **Run**. It is a static page with no backend, no database and no API keys.
-- Tip: use **Load sample data** to try the flow in one click.
+1. Enter three wearable metrics, everything else is optional with defaults.
+2. Get one recommended meal with its prep or delivery time, how to get it (Cook/Prep/Order), ingredients, a "why today" explanation and "Why this pick" chips.
+3. See two alternatives.
+4. Swap meal, reject it (Not for me, with a reason) or accept it (I'll eat this). Rejected meals never repeat, and the flow ends with a clear "Start over" option.
 
-## AI role: intended vs. current status
+## AI role: working vs. simulated
 
-**What the future AI system will do:** an LLM will read the user's wearable metrics (eventually through a unified wearable API) together with their preferences and constraints, recommend one meal plus two alternatives, and write a short, plain-language explanation of why that meal fits how their body is doing today.
+The future AI will combine the user's wearable metrics and constraints to recommend one meal and explain why it fits today. For this prototype, the recommendation and explanation are simulated: they come from a hard-coded library of around 24 meals and a scoring rule. Diet, allergy and mode filters are real deterministic rules, by design never delegated to AI. Results are labeled "Simulated AI recommendation, Prototype”. Full details are in the AI-use disclosure.
 
-| Behavior | Status |
-| --- | --- |
-| Input form, validation, Accept / Swap / Reject flow | **Working** |
-| Diet and allergy filtering (vegan, vegetarian, peanuts, dairy, gluten, shellfish) | **Working**, deterministic hard filter (by design this stays rule-based, not left to the AI) |
-| Meal recommendation | **Simulated**: picked from a hard-coded library of 24 meals; mode, diet, and allergies are hard filters, then recovery state, training, and meal type are scored |
-| "Why today" explanation | **Simulated**: each meal has its own prewritten explanation combined with the user's sleep and recovery numbers |
-| Wearable data | **Simulated**: typed in manually or loaded as sample data; no live device connection |
+## Project documentation
 
-The results page is labeled **"Simulated AI recommendation · Prototype"**, and every page states that cravr does not provide medical or dietary advice.
+- Revision documentation (revision.md): priority improvements, response to peer feedback, five test cases, before-and-after comparisons, interpretation of results, risk response, remaining limitations and next priorities
+- AI-use disclosure (ai-use-disclosure.md): tools, development assistance, representative prompts, human judgment, verification and the AI inside the product
 
-## Test results
+## Demo Video
 
-| Test | Input or action | What happened | Pass, partial, or fail |
-| --- | --- | --- | --- |
-| Typical case | Sample data: 6.5 h sleep, HRV 48, recovery 41%, hard workout, post-workout, no restriction, order | Recommended a burrito bowl (higher carb, high protein) with an explanation citing 6.5 h, 41% and the hard workout, plus 2 alternatives. Accept, Swap and Reject all responded correctly. | Pass |
-| Challenge case | 4.5 h sleep, HRV 25, recovery 22%, hard workout, dinner, vegan, peanut allergy, meal prep; then pressed "Not for me" | The pick and alternatives stayed vegan, peanut-free, and prep-only, with time and ingredient details. Reject advanced to a meal that had not already been shown. | Pass |
-| Invalid or empty case | Left sleep, HRV and recovery empty and pressed the button | The flow stopped and highlighted all three fields with range messages. However, the grey placeholders (7.5, 52, 76) looked like real pre-filled values. I fixed this so they read "example: 7.5" and retested. | Partial → Pass after fix |
-
-## Known limitations
-
-1. **The AI is simulated.** Recommendations come from a fixed meal library and a scoring rule, and meal-specific explanations are prewritten. Next step: connect an LLM to explain why each specific meal fits, while keeping mode, allergy, and diet filters rule-based.
-2. **The meal library is small.** Strict combinations (vegan + allergies) run out after about 5 options. Next step: expand the library or let the AI generate meals within the hard filters.
-3. **Reject reasons don't yet shape the next pick.** The reason for rejecting a meal is recorded only for the current interaction and doesn't change the next recommendation yet.
+Watch the draft demo on Google Drive https://drive.google.com/drive/folders/1Vb51CsbOvKke92E9Z3A5sa0kX5lUlYPP?usp=sharing 
 
 ## Privacy
 
-No accounts, no saved data. All inputs stay in the browser's memory and disappear on refresh. This repository contains no passwords, API keys or tokens.
+No accounts, no saved data. All inputs stay in the browser's memory and disappear on refresh. All test data is synthetic. This repository contains no passwords, API keys or tokens.
