@@ -147,3 +147,9 @@ What still needs checking:
 | "Why today" explanation | Simulated: pre-written per meal, combined with the user's numbers |
 | Wearable data | Simulated: typed in manually, no live device connection |
 | Live LLM | Planned: will generate the choice and explanation inside the rule-based filters |
+
+## Update for the final submission
+
+The disclosure above still describes how the prototype was built. No new code was generated after the revision checkpoint and Claude has the same usage as before.
+
+
